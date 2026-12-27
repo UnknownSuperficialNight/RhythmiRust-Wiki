@@ -7,6 +7,7 @@ use std::{
     collections::{HashMap, HashSet},
     error::Error,
 };
+use usvg::tiny_skia_path::PathSegment;
 use usvg::{Color, Paint, Rect};
 
 use crate::optimise_cache::Outcome;
@@ -108,11 +109,50 @@ fn collect_paths(group: &usvg::Group, paths: &mut Vec<usvg::Path>) {
     }
 }
 
+/// Whether a path is an upright rectangle, as drawn on the canvas.
+///
+/// It must be a single shape made of straight lines whose area fills its
+/// bounding box. Anything else, including rounded or rotated rectangles, is
+/// cropped to its outline.
+fn is_rectangle(path: &usvg::Path) -> bool {
+    let Some(data) = path.data().clone().transform(path.abs_transform()) else {
+        return false;
+    };
+
+    let mut points = Vec::new();
+    for segment in data.segments() {
+        match segment {
+            PathSegment::MoveTo(point) if points.is_empty() => points.push(point),
+            PathSegment::LineTo(point) => points.push(point),
+            PathSegment::Close => {}
+            // Curves, or a second shape.
+            _ => return false,
+        }
+    }
+
+    // The shoelace formula: twice the area inside the points.
+    let twice_area: f64 = points
+        .iter()
+        .zip(points.iter().cycle().skip(1))
+        .map(|(a, b)| a.x as f64 * b.y as f64 - b.x as f64 * a.y as f64)
+        .sum();
+    let bounds = data.bounds();
+    let box_area = bounds.width() as f64 * bounds.height() as f64;
+
+    // Within one square pixel, to allow for rounding in the coordinates.
+    (twice_area.abs() / 2.0 - box_area).abs() < 1.0
+}
+
 /// One PNG to produce from an SVG: either the full image or one genlist colour
 /// crop.
 pub struct RenderJob {
     /// `None` renders the whole image. `Some` renders only that region.
     pub crop: Option<Rect>,
+    /// The path a crop is cut to. Pixels outside it are transparent.
+    ///
+    /// `None` for the full image and for rectangles, which keep the whole
+    /// crop.
+    pub outline: Option<usvg::Path>,
     pub output_path: PathBuf,
     /// The styled label for its dropdown line, at least 7 characters wide.
     /// See `detail_line`.
@@ -236,6 +276,7 @@ pub fn plan_svg(
             .unwrap_or_default();
         jobs.push(RenderJob {
             crop: None,
+            outline: None,
             output_path,
             label: format!("{source_name:<7}").dimmed().to_string(),
             name,
@@ -280,6 +321,7 @@ pub fn plan_svg(
                         // The bounding box of this one path is the region to
                         // crop.
                         crop: Some(path.abs_bounding_box()),
+                        outline: (!is_rectangle(path)).then(|| path.clone()),
                         output_path,
                         label: swatch.to_string(),
                         name: filename.clone(),

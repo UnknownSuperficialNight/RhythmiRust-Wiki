@@ -263,6 +263,7 @@ fn render_one(batch: &SvgBatch, index: usize, shared: &Shared) {
         &batch.plan.tree,
         &job.output_path,
         job.crop,
+        job.outline.as_ref(),
         &shared.optimise_cache,
     )
     .map_err(|e| e.to_string());

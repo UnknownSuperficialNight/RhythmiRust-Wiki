@@ -1,6 +1,10 @@
 use oxipng::StripChunks;
 use oxipng::{InFile, Options as OxipngOptions, OutFile, optimize};
-use resvg::{render, tiny_skia::Pixmap, usvg};
+use resvg::{
+    render,
+    tiny_skia::{FillRule, Mask, Pixmap},
+    usvg,
+};
 use std::error::Error;
 use std::path::Path;
 use usvg::{Options, Rect, Transform, Tree, decompress_svgz};
@@ -53,6 +57,9 @@ pub fn parse_svg(path: &Path) -> Result<Tree, Box<dyn Error>> {
 /// - everything outside the `(100, 50)` to `(140, 80)` region falls outside the
 ///   pixmap and is not drawn
 ///
+/// When `outline` is also given, only the pixels inside that path are kept and
+/// the rest of the crop is transparent.
+///
 /// The PNG is encoded to bytes in memory and passed to the cache, which writes
 /// it out. The cache identifies an image by its own bytes, so it can recognise
 /// one it has optimised before. The SVG's file size cannot do that, because it
@@ -61,6 +68,7 @@ pub fn render_tree_to_png(
     tree: &Tree,
     png_file_path: &Path,
     crop_rect: Option<Rect>,
+    outline: Option<&usvg::Path>,
     cache: &OptimiseCache,
 ) -> Result<Outcome, Box<dyn Error>> {
     match crop_rect {
@@ -76,6 +84,23 @@ pub fn render_tree_to_png(
             let ts = usvg::Transform::default().pre_translate(-crop_rect.x(), -crop_rect.y());
 
             resvg::render(tree, ts, &mut pixmap.as_mut());
+
+            if let Some(path) = outline {
+                let mut mask = Mask::new(width, height).ok_or("Failed to create mask")?;
+
+                // A path with no fill has no fill rule, so it uses SVG's
+                // default, non-zero.
+                let rule = match path.fill().map(|fill| fill.rule()) {
+                    Some(usvg::FillRule::EvenOdd) => FillRule::EvenOdd,
+                    _ => FillRule::Winding,
+                };
+
+                // The path's own transform places it on the canvas, then the
+                // crop offset moves it into the pixmap.
+                mask.fill_path(path.data(), rule, true, ts.pre_concat(path.abs_transform()));
+                pixmap.apply_mask(&mask);
+            }
+
             cache.write_optimised(&pixmap.encode_png()?, png_file_path)
         }
         None => {

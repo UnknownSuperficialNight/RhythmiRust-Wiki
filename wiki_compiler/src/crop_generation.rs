@@ -115,12 +115,8 @@ fn collect_paths(group: &usvg::Group, paths: &mut Vec<usvg::Path>) {
 /// bounding box. Anything else, including rounded or rotated rectangles, is
 /// cropped to its outline.
 fn is_rectangle(path: &usvg::Path) -> bool {
-    let Some(data) = path.data().clone().transform(path.abs_transform()) else {
-        return false;
-    };
-
     let mut points = Vec::new();
-    for segment in data.segments() {
+    for segment in path.data().segments() {
         match segment {
             PathSegment::MoveTo(point) if points.is_empty() => points.push(point),
             PathSegment::LineTo(point) => points.push(point),
@@ -130,13 +126,16 @@ fn is_rectangle(path: &usvg::Path) -> bool {
         }
     }
 
+    // Move the points to where they are drawn on the canvas.
+    path.abs_transform().map_points(&mut points);
+
     // The shoelace formula: twice the area inside the points.
     let twice_area: f64 = points
         .iter()
         .zip(points.iter().cycle().skip(1))
         .map(|(a, b)| a.x as f64 * b.y as f64 - b.x as f64 * a.y as f64)
         .sum();
-    let bounds = data.bounds();
+    let bounds = path.abs_bounding_box();
     let box_area = bounds.width() as f64 * bounds.height() as f64;
 
     // Within one square pixel, to allow for rounding in the coordinates.

@@ -1,7 +1,7 @@
 use owo_colors::OwoColorize;
 use rayon::{ScopeFifo, ThreadPoolBuilder};
 use serde_json::{Value, to_string};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::error::Error;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -16,7 +16,9 @@ use crate::crop_generation::{
 };
 use crate::optimise_cache::{FileState, OptimiseCache, Outcome};
 use crate::output::{FileKind, format_duration, log_genlist, log_processed, relative_label};
-use crate::reference_check::check_and_warn_if_unreferenced;
+use crate::reference_check::{
+    PageReferences, collect_references, find_unused_images, report_missing_references,
+};
 use crate::registry::write_registry_to_json;
 use crate::render::render_tree_to_png;
 use crate::scheduler::{Priority, Scheduler};
@@ -43,7 +45,9 @@ fn genlist_folder(relative_path: &Path) -> String {
 struct Shared {
     source_dir: Arc<PathBuf>,
     target_dir: Arc<PathBuf>,
-    warnings: Arc<Mutex<Vec<PathBuf>>>,
+    /// The images and pages each `data.json` points at, checked once the build
+    /// is done because an image may not be planned yet when its page is read
+    references: Arc<Mutex<Vec<PageReferences>>>,
     stats: Arc<Stats>,
     claims: Arc<Mutex<HashMap<PathBuf, Vec<String>>>>,
     optimise_cache: Arc<OptimiseCache>,
@@ -90,7 +94,7 @@ struct SvgBatch {
 /// A leading underscore on the file name marks it as hidden: it exists
 /// purely to be sliced up by its genlist, and was never meant to appear as
 /// its own standalone image on any page. So the full image is skipped, and
-/// so is the unreferenced-image check, since that only applies to images
+/// so is the unused-image warning, since that only applies to images
 /// that are meant to be on a page. A hidden SVG with no genlist has nothing
 /// to produce at all.
 ///
@@ -176,13 +180,6 @@ fn plan_svg_batch(
     // A hidden SVG with no genlist has nothing to produce
     if hidden && genlist_path.is_none() {
         return None;
-    }
-
-    if !hidden && let Err(e) = check_and_warn_if_unreferenced(file_path, &shared.warnings) {
-        stats.record_error(
-            &location,
-            format!("couldn't check its data.json reference: {e}"),
-        );
     }
 
     // The genlist's colour map, if this SVG has one and it loads. A broken
@@ -428,8 +425,7 @@ pub fn recreate_directory_structure(
         .build()
         .unwrap();
 
-    // Every image whose PNG never turned up anywhere in its sibling data.json
-    let warnings = Arc::new(Mutex::new(Vec::new()));
+    let references = Arc::new(Mutex::new(Vec::new()));
     let stats = Arc::new(Stats::default());
 
     // Tracks which source(s) claimed which output path - see claim_output's
@@ -440,7 +436,7 @@ pub fn recreate_directory_structure(
     let shared = Arc::new(Shared {
         source_dir: Arc::clone(source_dir),
         target_dir: Arc::clone(target_dir),
-        warnings: Arc::clone(&warnings),
+        references: Arc::clone(&references),
         stats: Arc::clone(&stats),
         claims: Arc::clone(&claims),
         optimise_cache: Arc::clone(&optimise_cache),
@@ -463,6 +459,29 @@ pub fn recreate_directory_structure(
     // parsed before that PNG can start. Ties go to the file that sorts
     // first by path, so the order is the same on every run.
     relevant_files.sort();
+
+    // Every folder that is a page, for checking where buttons lead. Taken from
+    // the files already walked, so a data.json with a mistake in it still counts
+    let pages: HashSet<PathBuf> = relevant_files
+        .iter()
+        .filter(|(path, _)| path.file_name().is_some_and(|name| name == "data.json"))
+        .filter_map(|(path, _)| path.parent()?.strip_prefix(source_dir.as_path()).ok())
+        .map(Path::to_path_buf)
+        .collect();
+
+    // Every image a page is expected to use, for warning about the ones none
+    // does. A hidden SVG is only there to be cropped, so it isn't one
+    let images: Vec<PathBuf> = relevant_files
+        .iter()
+        .filter_map(|(path, _)| {
+            let name = path.file_name()?.to_str()?;
+            let is_image = name.ends_with(".png")
+                || ((name.ends_with(".svg") || name.ends_with(".svgz")) && !name.starts_with('_'));
+            let relative = path.strip_prefix(source_dir.as_path()).ok()?;
+            is_image.then(|| relative.to_path_buf())
+        })
+        .collect();
+
     let scheduler = Scheduler::new();
 
     let start = Instant::now();
@@ -499,7 +518,7 @@ pub fn recreate_directory_structure(
                     // code below has always used
                     let source_dir = &shared.source_dir;
                     let target_dir = &shared.target_dir;
-                    let warnings = &shared.warnings;
+                    let references = &shared.references;
                     let stats = &shared.stats;
                     let claims = &shared.claims;
                     let optimise_cache = &shared.optimise_cache;
@@ -561,6 +580,12 @@ pub fn recreate_directory_structure(
                                     }
                                 };
 
+                                // Noted now, checked after the build: the images it points at
+                                // may still be waiting on other threads
+                                let found =
+                                    collect_references(relative_path.to_path_buf(), &json_value);
+                                references.lock().unwrap().push(found);
+
                                 // Re-serialised rather than just copied byte-for-byte, so the
                                 // shipped data.json is minified - a smaller download for
                                 // whoever's viewing the Wiki, and any whitespace/formatting
@@ -609,14 +634,6 @@ pub fn recreate_directory_structure(
                                 }
                             }
                             file if file.ends_with(".png") => {
-                                if let Err(e) = check_and_warn_if_unreferenced(file_path, warnings)
-                                {
-                                    stats.record_error(
-                                        &location,
-                                        format!("couldn't check its data.json reference: {e}"),
-                                    );
-                                }
-
                                 let start = Instant::now();
 
                                 if let Err(e) = fs::create_dir_all(target_parent) {
@@ -701,21 +718,36 @@ pub fn recreate_directory_structure(
     };
     let cache = optimise_cache.summary(cache_file);
 
-    // Print every image whose PNG never turned up in its sibling data.json
-    let warnings = warnings.lock().unwrap();
-    if !warnings.is_empty() {
+    // Every source file has been handled, so what each page uses is all known
+    let references = references.lock().unwrap();
+    let unused = find_unused_images(&images, &references);
+    if !unused.is_empty() {
         println!();
-        println!(
-            "{}",
-            "⚠ Images not referenced in their sibling data.json:"
-                .yellow()
-                .bold()
-        );
-        for path in warnings.iter() {
-            let relative_path = relative_label(path, source_dir.as_path());
-            println!("  {} {}", "•".yellow(), relative_path);
+        println!("{}", "⚠ Images not used by any page:".yellow().bold());
+        // A data.json that couldn't be read left nothing behind, so what only
+        // it uses looks unused
+        if references.len() < pages.len() {
+            println!(
+                "  {}",
+                "(some data.json files couldn't be read, so images they use are listed too)"
+                    .dimmed()
+            );
+        }
+        for path in unused {
+            println!("  {} {}", "•".yellow(), path.display());
         }
     }
+
+    // Every image or page a data.json points at that doesn't exist.
+    // Recorded as errors, so they are listed with the rest below. The scope
+    // above has finished, so every image that is going to exist is claimed
+    report_missing_references(
+        &references,
+        &claims.lock().unwrap(),
+        &pages,
+        target_dir.as_path(),
+        &stats,
+    );
 
     // Every failure recorded during the run, listed together here - right
     // above the summary, where it can't scroll away - with the file each
@@ -725,9 +757,13 @@ pub fn recreate_directory_structure(
     if !errors.is_empty() {
         println!();
         eprintln!("{}", "✗ Errors:".red().bold());
-        for record in &errors {
-            eprintln!("  {} {}", "→".red(), record.location.bold());
-            eprintln!("      {} {}", "•".dimmed(), record.message);
+        // Sorted by location, so a file's errors are next to each other and
+        // its name only needs printing once
+        for records in errors.chunk_by(|a, b| a.location == b.location) {
+            eprintln!("  {} {}", "→".red(), records[0].location.bold());
+            for record in records {
+                eprintln!("      {} {}", "•".dimmed(), record.message);
+            }
         }
     }
 

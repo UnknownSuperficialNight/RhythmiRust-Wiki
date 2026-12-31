@@ -4,50 +4,116 @@
 		{
 			"Image": "Main.png"
 		},
+		{ "Text": "This is the list of everything that [[[strong:Save changes]]] will do." },
+		{ "Text": "[[[underline:Pale Orange]]] ≈ Folder Heading" },
 		{ "Text": "[[[underline:Soft Purple]]] ≈ Name" },
-		{ "Text": "[[[underline:Soft Yellow]]] ≈ Conditions" },
-		{ "Text": "[[[underline:Dark Blue]]] ≈ Delete the above edit" },
-		{ "Text": "[[[underline:Light Green]]] ≈ Multiple Conditions" },
+		{ "Text": "[[[underline:Soft Yellow]]] ≈ Changes" },
+		{ "Text": "[[[underline:Dark Blue]]] ≈ Remove a change" },
+		{ "Text": "[[[underline:Light Green]]] ≈ Multiple Changes" },
+		{ "Text": "[[[underline:Soft Peach]]] ≈ Queued Regeneration" },
 		{ "Separator": null },
 
 		{ "Header": "Overview of Each UI Element" },
 
+		{ "Header2": "Folder Heading" },
+		{ "Text": "Songs are grouped under the folder they are in. Hover over the heading to see the full path." },
+		{
+			"Image": "Folder Heading.png"
+		},
+		{ "Separator": null },
+
 		{ "Header2": "Name" },
-		{ "Text": "This is the name of the song you are editing." },
+		{ "Text": "The song being edited, shown without its extension. Hover over it to see the format." },
 		{
 			"Image": "Name.png"
 		},
 		{ "Separator": null },
 
-		{ "Header2": "Conditions" },
-		{ "Text": "This is the condition being applied. In this case, adding [[[strong:\"Lyrics here lol\"]]] to the [[[strong:lyrics]]] column." },
+		{ "Header2": "Changes" },
+		{ "Text": "Each line shows the column, the old value and the new value. For example, [[[strong:artist: Que → Queen]]]." },
+		{ "Text": "(empty) means there is no value. If only the spaces changed, hover over a value to see which spaces it uses." },
 		{
 			"Image": "Conditions.png"
 		},
 		{ "Separator": null },
 
-		{ "Header2": "Delete the above edit" },
-		{ "Text": "[[[strong:Save changes]]] will not perform the above edit once it is removed." },
+		{ "Header2": "Remove a change" },
+		{ "Text": "Removing a change only takes it out of the queue, so [[[strong:Save changes]]] will not perform it. No files are deleted." },
+		{
+			"Table": {
+				"headers": ["To remove", "Do this"],
+				"rows": [
+					["[[[strong:One change]]]", "Hover over its line, then click ×"],
+					["[[[strong:A whole song]]]", "Click × beside the song name"],
+					["[[[strong:A regeneration]]]", "Click × on the folder heading"],
+					["[[[strong:Everything]]]", "Press Discard"]
+				]
+			}
+		},
 		{
 			"Image": "Delete the above edit.png"
 		},
 		{ "Separator": null },
 
-		{ "Header2": "Multiple Conditions" },
-		{ "Text": "A single song can have more than one condition. In this case, the same song has two conditions:" },
+		{ "Header2": "Multiple Changes" },
+		{ "Text": "A single song can have more than one change. In this case, the same song has two:" },
 		{
 			"Table": {
-				"headers": ["Condition", "Change", "Column"],
+				"headers": ["Column", "Old", "New"],
 				"rows": [
-					["[[[strong:Add]]]", "\"18\"", "rating"],
-					["[[[strong:Replace]]]", "US → \"GB\"", "country"]
+					["[[[strong:rating]]]", "(empty)", "18"],
+					["[[[strong:country]]]", "US", "GB"]
 				]
 			}
 		},
-		{ "Text": "[[[strong:Add]]] fills in a value for the column, and [[[strong:Replace]]] swaps the existing value for a new one." },
-		{ "Text": "[[[warning:Note:]]] The file is only changed when these are actually saved. Each file is read once, all of its conditions are applied, and it is written back to disk once, which saves a lot of performance no matter how many conditions there are." },
+		{ "Text": "[[[warning:Note]]]: The file is only changed when you save. All of a song's changes are written together, so each song is only written once, however many changes it has." },
 		{
 			"Image": "Multiple Conditions.png"
+		},
+		{ "Separator": null },
+
+		{ "Header2": "Queued Regeneration" },
+		{ "Text": "A folder queued for regeneration shows [[[strong:Will be regenerated]]] instead of a list of songs." },
+		{
+			"Image": "Queued Regeneration.png"
+		},
+		{ "Separator": null },
+
+		{ "Header2": "Save Progress" },
+		{ "Text": "While saving, a progress bar replaces the list. A message tells you how it went once it is done." },
+		{ "Text": "Each song is written to its file first, then to the database." },
+		{
+			"Image": "Save Progress.png"
+		},
+		{ "Separator": null },
+
+		{ "Header2": "Save Errors" },
+		{ "Text": "If anything fails, it stays in the queue and the errors are listed here in place of the queue. Clear them to see the queue again and retry." },
+		{
+			"Table": {
+				"headers": ["Error", "What happened"],
+				"rows": [
+					["[[[strong:File error]]]", "The file couldn't be written. Nothing changed"],
+					["[[[strong:Database error]]]", "The file changed but the database didn't"],
+					["[[[strong:Not saved]]]", "Skipped before anything was written"],
+					["[[[strong:Regeneration error]]]", "The folder couldn't be regenerated"]
+				]
+			}
+		},
+		{ "Text": "For a database error, save again to retry, or regenerate the folder to read it from the files." },
+		{
+			"Table": {
+				"headers": ["Button", "What it does"],
+				"rows": [
+					["[[[strong:×]]]", "Delete one error"],
+					["[[[strong:Clear All]]]", "Delete every error"],
+					["[[[strong:Copy All]]]", "Copy every error, to report it"]
+				]
+			}
+		},
+		{ "Text": "[[[warning:Note]]]: Only the first 200 errors are shown. Copy All includes the rest." },
+		{
+			"Image": "Save Errors.png"
 		}
 	]
 }

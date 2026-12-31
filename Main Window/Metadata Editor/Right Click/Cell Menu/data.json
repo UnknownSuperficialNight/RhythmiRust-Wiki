@@ -1,0 +1,91 @@
+{
+	"title": "Cell Menu",
+	"contents": [
+		{
+			"Image": "Main.png"
+		},
+		{ "Text": "[[[underline:Soft Purple]]] ≈ Find and Replace" },
+		{ "Text": "[[[underline:Soft Yellow]]] ≈ Undo" },
+		{ "Text": "[[[underline:Dark Blue]]] ≈ Set Values" },
+		{ "Text": "[[[underline:Light Green]]] ≈ Clean Up" },
+		{ "Text": "[[[underline:Pale Orange]]] ≈ Clean Up Choices" },
+		{ "Text": "[[[underline:Soft Peach]]] ≈ Columns" },
+		{ "Separator": null },
+
+		{ "Header": "Overview of Each UI Element" },
+
+		{ "Text": "These buttons only show when you right-click a cell. The rest are on the [[[button:Right Click][../../Right Click]]] page." },
+		{ "Header2": "Find and Replace" },
+		{ "Text": "Opens Find and Replace for the column you clicked. It is explained on the [[[button:Find and Replace][../../Find and Replace]]] page." },
+		{ "Text": "[[[strong:Tip]]]: [[[strong:Ctrl+F]]] also opens it." },
+		{
+			"Image": "Find and Replace.png"
+		},
+		{ "Separator": null },
+
+		{ "Header2": "Undo" },
+		{ "Text": "Removes unsaved changes from the cell you clicked, or from the selected cells." },
+		{ "Text": "Right-click a selected cell to undo every selected change." },
+		{ "Text": "Right-click a changed cell that is not selected to undo only that one." },
+		{
+			"Image": "Undo.png"
+		},
+		{ "Separator": null },
+
+		{ "Header2": "Set Values" },
+		{ "Text": "Use these to give many cells the same value at once." },
+		{
+			"Image": "Set Values.png"
+		},
+		{
+			"Table": {
+				"headers": ["Button", "What it does"],
+				"rows": [
+					["[[[strong:Use as replacement text]]]", "Puts it in the replacement text box"],
+					["[[[strong:Set selected cells to “value”]]]", "Gives them this value"],
+					["[[[strong:Set selected cells to NULL]]]", "Clears them"]
+				]
+			}
+		},
+		{ "Text": "[[[warning:Note]]]: The Set buttons change every selected cell, not just the one you clicked. A Set button is hidden if it would not change anything." },
+		{ "Text": "[[[warning:Note]]]: Nothing is written until you press [[[strong:Save changes]]]." },
+		{ "Separator": null },
+
+		{ "Header2": "Clean Up" },
+		{ "Text": "Tidies every selected cell at once. Each cell keeps its own value, just neater." },
+		{
+			"Image": "Clean Up.png"
+		},
+		{ "Separator": null },
+
+		{ "Header2": "Clean Up Choices" },
+		{ "Text": "These are the choices inside [[[strong:Clean up]]]." },
+		{
+			"Image": "Clean Up Choices.png"
+		},
+		{
+			"Table": {
+				"headers": ["Button", "What it does"],
+				"rows": [
+					["[[[strong:Title Case]]]", "Capital on every word"],
+					["[[[strong:Sentence case]]]", "Capital on the first letter only"],
+					["[[[strong:UPPERCASE]]]", "All capitals"],
+					["[[[strong:lowercase]]]", "No capitals"],
+					["[[[strong:Trim extra spaces]]]", "Removes spaces you do not need"],
+					["[[[strong:Change spaces to]]]", "Swaps every space for one kind"]
+				]
+			}
+		},
+		{ "Text": "[[[strong:Change spaces to]]] turns every space and tab into a [[[strong:Normal space]]] or a [[[strong:Wide space (Japanese, Chinese)]]]." },
+		{ "Text": "[[[warning:Note]]]: Title Case and Sentence case make the other letters lowercase, so DJ becomes Dj." },
+		{ "Text": "[[[strong:Tip]]]: Trim extra spaces also fixes tabs and no-break spaces. A no-break space looks normal, but can stop [[[button:Find and Replace][../../Find and Replace]]] from matching." },
+		{ "Separator": null },
+
+		{ "Header2": "Columns" },
+		{ "Text": "[[[strong:Hide this column]]] hides the column you clicked." },
+		{ "Text": "[[[strong:Show default columns]]] brings back the default columns." },
+		{
+			"Image": "Columns.png"
+		}
+	]
+}

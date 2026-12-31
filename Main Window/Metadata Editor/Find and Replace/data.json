@@ -1,0 +1,103 @@
+{
+	"title": "Find and Replace",
+	"contents": [
+		{
+			"Image": "Main.png"
+		},
+		{ "Text": "Press [[[strong:Ctrl+F]]], or right-click a cell and choose [[[strong:Find and replace…]]]. Click outside it or press [[[strong:Escape]]] to close it." },
+		{ "Text": "[[[underline:Soft Purple]]] ≈ Find Text" },
+		{ "Text": "[[[underline:Soft Yellow]]] ≈ Match Options" },
+		{ "Text": "[[[underline:Dark Blue]]] ≈ Stepping Through Matches" },
+		{ "Text": "[[[underline:Light Green]]] ≈ Replace" },
+		{ "Text": "[[[underline:Pale Orange]]] ≈ Where To Look" },
+		{ "Text": "[[[underline:Soft Peach]]] ≈ Count, Select and Deselect" },
+		{ "Separator": null },
+
+		{ "Header": "Overview of Each UI Element" },
+
+		{ "Header2": "Find Text" },
+		{ "Text": "Type what you are looking for, then click an arrow button or [[[strong:Go to match]]]. The table scrolls to the match and flashes it." },
+		{
+			"Image": "Find Text.png"
+		},
+		{ "Separator": null },
+
+		{ "Header2": "Match Options" },
+		{
+			"Table": {
+				"headers": ["Button", "What it does"],
+				"rows": [
+					["[[[strong:Aa]]]", "Match upper and lowercase exactly"],
+					["[[[strong:W]]]", "Whole words only"]
+				]
+			}
+		},
+		{
+			"Image": "Match Options.png"
+		},
+		{ "Separator": null },
+
+		{ "Header2": "Stepping Through Matches" },
+		{
+			"Table": {
+				"headers": ["Action", "What it does"],
+				"rows": [
+					["[[[strong:Down arrow button]]]", "Next match"],
+					["[[[strong:Up arrow button]]]", "Previous match"],
+					["[[[strong:Enter in Find text]]]", "Next match"],
+					["[[[strong:Shift+Enter in Find text]]]", "Previous match"],
+					["[[[strong:Mouse wheel]]]", "Scroll over the arrows or the count"],
+					["[[[strong:Drag the count]]]", "Move through the matches"],
+					["[[[strong:Click the count]]]", "Type a match number to jump to"]
+				]
+			}
+		},
+		{
+			"Image": "Find Arrows.png"
+		},
+		{ "Separator": null },
+
+		{ "Header2": "Replace" },
+		{ "Text": "Type the new text into [[[strong:Replace with]]] and press [[[strong:Replace]]]. Only the part that matches is replaced." },
+		{ "Text": "[[[warning:Note]]]: Replace only changes [[[strong:selected]]] cells, so press Select first." },
+		{ "Text": "The changes are queued like any other, and nothing is written until you press [[[strong:Save changes]]]." },
+		{
+			"Image": "Find Replace.png"
+		},
+		{ "Separator": null },
+
+		{ "Header2": "Where To Look" },
+		{
+			"Table": {
+				"headers": ["Choice", "Where it looks"],
+				"rows": [
+					["[[[strong:Column dropdown]]]", "One column"],
+					["[[[strong:All columns]]]", "Every shown editable column"],
+					["[[[strong:Whole rows]]]", "Same, but selects the whole row"]
+				]
+			}
+		},
+		{
+			"Image": "Find Scope.png"
+		},
+		{ "Separator": null },
+
+		{ "Header2": "Count, Select and Deselect" },
+		{ "Text": "Shows how many cells are selected and which match you are on." },
+		{
+			"Table": {
+				"headers": ["Action", "What it does"],
+				"rows": [
+					["[[[strong:Scroll on the count]]]", "Move through the matches"],
+					["[[[strong:Click the count]]]", "Type a match number to jump to"],
+					["[[[strong:Select]]]", "Select every cell that matches"],
+					["[[[strong:Deselect]]]", "Deselect every cell that matches"]
+				]
+			}
+		},
+		{ "Text": "[[[strong:Tip]]]: To fix the same typo in many songs, type the wrong spelling into [[[strong:Find text]]] and press [[[strong:Select]]]. Then type the correct spelling into [[[strong:Replace with]]] and press [[[strong:Replace]]]." },
+		{
+			"Image": "Find Select.png"
+		}
+	]
+}

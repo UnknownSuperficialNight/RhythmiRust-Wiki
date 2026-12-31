@@ -1,0 +1,68 @@
+{
+	"title": "Folder Menu",
+	"contents": [
+		{
+			"Image": "Main.png"
+		},
+		{ "Text": "[[[underline:Soft Purple]]] ≈ Multi-Table From Folder" },
+		{ "Text": "[[[underline:Soft Yellow]]] ≈ Regeneration" },
+		{ "Text": "[[[underline:Dark Blue]]] ≈ Regeneration Choices" },
+		{ "Text": "[[[underline:Light Green]]] ≈ Folder Search" },
+		{ "Separator": null },
+
+		{ "Header": "Overview of Each UI Element" },
+
+		{ "Text": "These buttons only show when you right-click a folder. The rest, including selecting in [[[strong:Multi-Table Mode]]], are on the [[[button:Right Click][../../Right Click]]] page." },
+		{ "Header2": "Multi-Table From Folder" },
+		{ "Text": "Turns on [[[strong:Multi-Table Mode]]] with this folder selected." },
+		{ "Text": "[[[warning:Note]]]: This button only shows in single-table mode." },
+		{
+			"Image": "Multi-Table From Folder.png"
+		},
+		{ "Separator": null },
+
+		{ "Header2": "Regeneration" },
+		{ "Text": "[[[strong:Queue regeneration]]] reads a folder's files again on the next save." },
+		{ "Text": "[[[strong:Cancel regeneration]]] takes folders back out of the queue." },
+		{ "Text": "[[[warning:Note]]]: Queuing a folder drops its unsaved changes." },
+		{
+			"Image": "Regeneration.png"
+		},
+		{ "Separator": null },
+
+		{ "Header2": "Regeneration Choices" },
+		{ "Text": "Pick which folders to queue or cancel." },
+		{
+			"Image": "Regeneration Choices.png"
+		},
+		{
+			"Table": {
+				"headers": ["Button", "Which folders"],
+				"rows": [
+					["[[[strong:This folder]]]", "Just this one (Cancel only)"],
+					["[[[strong:This folder and subfolders]]]", "Includes everything inside"],
+					["[[[strong:Selected folders]]]", "Multi-Table Mode only"],
+					["[[[strong:Every listed folder]]]", "All folders in the list"]
+				]
+			}
+		},
+		{ "Text": "[[[strong:Tip]]]: [[[strong:Middle-click]]] a folder to queue only that one." },
+		{ "Text": "[[[strong:Tip]]]: In Multi-Table Mode, [[[strong:Shift+middle-click]]] two folders to queue everything between them." },
+		{ "Separator": null },
+
+		{ "Header2": "Folder Search" },
+		{ "Text": "Searches the folder list for the folder you clicked." },
+		{
+			"Image": "Folder Search.png"
+		},
+		{
+			"Table": {
+				"headers": ["Button", "What it does"],
+				"rows": [
+					["[[[strong:Search for this folder]]]", "Puts its path in the folder search box"],
+					["[[[strong:Clear folder search]]]", "Shows every folder again"]
+				]
+			}
+		}
+	]
+}

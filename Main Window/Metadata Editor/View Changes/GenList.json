@@ -1,6 +1,10 @@
 {
+    "#f2c94c": "Folder Heading",
     "#D1C4E9": "Name",
     "#F9EBAE": "Conditions",
     "#3465a4": "Delete the above edit",
-    "#B7E4C7": "Multiple Conditions"
+    "#B7E4C7": "Multiple Conditions",
+    "#F8BBD0": "Queued Regeneration",
+    "#55AFEC": "Save Progress",
+    "#008040": "Save Errors"
 }

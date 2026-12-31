@@ -8,111 +8,208 @@
 				"max_height": 813.0
 			}
 		},
+		{ "Text": "Edit the tags of your songs, one cell or thousands at a time. Every change is queued first, and nothing is written until you press [[[strong:Save changes]]]." },
 		{ "Text": "[[[underline:Soft Purple]]] ≈ Select Directory" },
 		{ "Text": "[[[underline:Soft Yellow]]] ≈ Select values" },
 		{ "Text": "[[[underline:Dark Blue]]] ≈ Input replacement value" },
-		{ "Text": "[[[underline:Light Green]]] ≈ Save/Discard" },
+		{ "Text": "[[[underline:Light Green]]] ≈ Save/Discard/Undo" },
 		{ "Text": "[[[underline:Pale Orange]]] ≈ Confirm/View changes" },
 		{ "Text": "[[[underline:Soft Peach]]] ≈ Search Folder" },
 		{ "Text": "[[[underline:Deep Green]]] ≈ Search Song Names" },
 		{ "Text": "[[[underline:Cyan Blue]]] ≈ Show Mode & Stats" },
 		{ "Text": "[[[underline:Crimson Red]]] ≈ Toggle Multi-Table Mode" },
 		{ "Text": "[[[underline:Deep Purple]]] ≈ Columns Toggles" },
-
+		{ "Text": "[[[underline:Hot Magenta]]] ≈ Change Stats" },
+		{ "Text": "[[[strong:Tip]]]: Folders and cells both have a right-click menu, see [[[button:Right Click][Right Click]]]." },
 		{ "Separator": null },
 
+		{ "Header": "Overview of Each UI Element" },
+
 		{ "Header2": "Select Directory" },
-		{ "Text": "[[[strong:Left-click]]] to select a directory to edit." },
-		{ "Text": "[[[strong:Right-click]]] to queue the directory for regeneration. This action removes the directory from the database and re-imports it fresh." },
+		{
+			"Table": {
+				"headers": ["Action", "What it does"],
+				"rows": [
+					["[[[strong:Left-click]]]", "Open the directory"],
+					["[[[strong:Middle-click]]]", "Queue the directory for regeneration"],
+					["[[[strong:Right-click]]]", "Open the folder menu"],
+					["[[[strong:Ctrl+Shift+Z]]]", "Turn Multi-Table Mode on or off"]
+				]
+			}
+		},
+		{ "Text": "Regeneration removes the directory from the database and imports it fresh from its files. It happens when you press [[[strong:Save changes]]], and any changes queued for that directory are dropped." },
+		{ "Text": "See [[[button:Folder Menu][Right Click/Folder Menu]]] for everything you can do with a right-click." },
 		{
 			"Image": "Select Directory.png"
 		},
+		{ "Separator": null },
 
 		{ "Header2": "Select values" },
-		{ "Text": "Select columns or cells to edit." },
-		{ "Text": "[[[strong:Tip]]]: Hold [[[strong:SHIFT + LEFT-CLICK]]] on a cell, then scroll down in the same column and hold [[[strong:SHIFT + LEFT-CLICK]]] again to select all cells in between." },
+		{ "Text": "Select the cells you want to edit. Read-only cells can't be selected, but you can still right-click them." },
 		{
-			"Text": "[[[strong:Tip2]]]: Hold [[[strong:CTRL + SHIFT + LEFT-CLICK]]] on a cell, then scroll down in the same column and hold [[[strong:CTRL + SHIFT + LEFT-CLICK]]] again to select all cells that match the first cell's value."
+			"Table": {
+				"headers": ["Action", "What it does"],
+				"rows": [
+					["[[[strong:Left-click]]]", "Select or deselect a cell"],
+					["[[[strong:Shift+Left-click]]]", "Start a range, then end it"],
+					["[[[strong:Ctrl+Shift+Left-click]]]", "End a range, matching cells only"],
+					["[[[strong:Middle-click]]]", "Deselect the whole column"],
+					["[[[strong:Right-click]]]", "Open the cell menu"],
+					["[[[strong:Ctrl+F]]]", "Find and replace"]
+				]
+			}
 		},
+		{ "Text": "[[[strong:Tip]]]: [[[strong:Shift+Left-click]]] a cell, scroll down, then [[[strong:Shift+Left-click]]] another in the same column. Every cell in between takes the state of the first one." },
+		{ "Text": "[[[strong:Tip]]]: Hold [[[strong:Ctrl+Shift]]] on the second click to only change the cells with the same value as the first." },
+		{ "Text": "See [[[button:Cell Menu][Right Click/Cell Menu]]] for selecting, cleaning up and copying from the right-click menu." },
+		{
+			"Image": "Select values.png"
+		},
+		{ "Spacer": 20.0 },
+
+		{ "Header3": "Sorting and Resizing" },
+		{ "Text": "[[[strong:Click a column name]]] to sort: ascending, descending, then unsorted. Empty cells always go last." },
+		{ "Text": "[[[strong:Drag a column line]]] to resize a column, or [[[strong:double-click]]] it to fit the column to its contents." },
+		{ "Spacer": 20.0 },
+
+		{ "Header3": "Unsaved Changes" },
+		{ "Text": "A cell with a queued change shows its new value, with coloured text and an outline. Hover over it to see what it was before." },
+		{
+			"Image": "Unsaved Cell.png"
+		},
+		{ "Spacer": 20.0 },
+
 		{ "Header3": "Column Modifiers" },
-		{ "Text": "[[[strong:• Four-letter code]]] - requires a standardised four-character code (example: \"2015\")." },
-		{ "Text": "[[[strong:• Integer only]]] - accepts only whole numbers." },
-		{ "Text": "[[[strong:• Read-only]]] - cannot be modified by users." },
+		{ "Text": "[[[strong:• Integer only]]] - accepts only whole numbers (or nothing)." },
+		{ "Text": "[[[strong:• Read-only]]] - cannot be edited." },
+		{ "Spacer": 20.0 },
+
 		{ "Header3": "Column Descriptions" },
 		{ "Text": "[[[strong:• name]]] - The title or name of the audio file ([[[warning:read-only]]])." },
-		{ "Text": "[[[strong:• ext]]] - The file extension (e.g., MP3, WAV, FLAC) ([[[warning:read-only]]])." },
+		{ "Text": "[[[strong:• ext]]] - The file extension, e.g. opus, flac or mp3 ([[[warning:read-only]]])." },
 		{ "Text": "[[[strong:• played]]] - Tracks if the file has been played ([[[warning:read-only]]])." },
 		{ "Text": "[[[strong:• length]]] - Duration of the audio file ([[[warning:read-only]]])." },
 		{ "Text": "[[[strong:• sample_rate]]] - Sample rate of the audio file ([[[warning:read-only]]])." },
 		{ "Text": "[[[strong:• channel_count]]] - Channel count of the audio file ([[[warning:read-only]]])." },
 		{ "Text": "[[[strong:• bitrate]]] - Bitrate of the audio file ([[[warning:read-only]]])." },
-		{ "Text": "[[[strong:• modification_date]]] - Date the file was last modified (Used for automatically detecting files that have updated using a external program) ([[[warning:read-only]]])." },
-		{ "Text": "[[[strong:• cached_fingerprint]]] - This is a cache fingerprint used by the [[[button:Duplicate Detector][../Downloader/Duplicate Detector]]] to speed up deduplicate detection (This is cache-on-demand so it is only calculated when needed) ([[[warning:read-only]]])." },
+		{ "Text": "[[[strong:• disc_number]]] - The disc the track is on ([[[warning:read-only]]])." },
+		{ "Text": "[[[strong:• track_number]]] - The position of the track on its disc ([[[warning:read-only]]])." },
+		{ "Text": "[[[strong:• modification_date]]] - Date the file was last modified, used to detect files changed by another program ([[[warning:read-only]]])." },
+		{ "Text": "[[[strong:• cached_fingerprint]]] - Used by the [[[button:Duplicate Detector][../Downloader/Duplicate Detector]]] to speed up finding duplicates. It is only calculated when needed ([[[warning:read-only]]])." },
 		{ "Text": "[[[strong:• artist]]] - The performing artist or creator." },
-		{ "Text": "[[[strong:• album]]] - This field is used to store the title of the album that the track belongs to." },
-		{ "Text": "[[[strong:• album_artist]]] - This tag indicates the primary artist or group responsible for the album. In cases where an album features multiple artists, the album artist may differ from the individual track artists." },
-		{ "Text": "[[[strong:• artists]]] - This tag lists all the artists involved in the creation of the track. It can include the main artist, featured artists, and any other contributors." },
+		{ "Text": "[[[strong:• album]]] - The title of the album the track belongs to." },
+		{ "Text": "[[[strong:• album_artist]]] - The main artist or group responsible for the album. On albums with many artists this can differ from the track artist." },
+		{ "Text": "[[[strong:• artists]]] - Every artist involved in the track, including featured artists and other contributors." },
 		{ "Text": "[[[strong:• genre]]] - The musical or content genre." },
-		{ "Text": "[[[strong:• language]]] - The language of the audio content." },
-		{ "Text": "[[[strong:• lyrics]]] - Contains song lyrics if available." },
-		{ "Text": "[[[strong:• year]]] - The release or recording year/date ([[[warning:integer only]]])." },
-		{ "Text": "[[[strong:• country]]] - Country of origin ([[[warning:four-letter code]]],[[[warning:integer only]]])." },
+		{ "Text": "[[[strong:• language]]] - The language of the audio." },
+		{ "Text": "[[[strong:• lyrics]]] - The song lyrics, if available." },
+		{ "Text": "[[[strong:• year]]] - The release or recording year, e.g. 2015 ([[[warning:integer only]]])." },
+		{ "Text": "[[[strong:• country]]] - Country of origin, usually a two-letter code such as US or XW." },
 		{ "Text": "[[[strong:• label]]] - The publishing or record label." },
-		{ "Text": "[[[strong:• release_type]]] - Type of release (e.g., album, single, EP)." },
-		{ "Text": "[[[strong:• tags]]] - Custom user-defined tags." },
-		{ "Text": "[[[strong:• ratings]]] - Personal user or community rating ([[[warning:integer only]]])." },
-		{ "Text": "[[[strong:• metadata_comments]]] - Comments included in the file's metadata." },
-		{ "Text": "[[[strong:• user_notes]]] - Personal notes added by the user." },
-		{
-			"Image": "Select values.png"
-		},
+		{ "Text": "[[[strong:• release_type]]] - The type of release, e.g. album, single or EP." },
+		{ "Text": "[[[strong:• tags]]] - Your own custom tags." },
+		{ "Text": "[[[strong:• rating]]] - Personal or community rating, from 0 to 255 ([[[warning:integer only]]])." },
+		{ "Text": "[[[strong:• metadata_comments]]] - Comments stored in the file's metadata." },
+		{ "Text": "[[[strong:• user_notes]]] - Your personal notes." },
+		{ "Separator": null },
 
 		{ "Header2": "Input replacement value" },
-		{ "Text": "Once cells are selected, type the value you want to replace it with in the text box." },
-		{ "Text": "Press Enter to confirm and add the values to the Save/Discard." },
-		{ "Text": "Tip: You can drag the \"Input replacement value\" up to display fewer buttons, thus improving performance." },
+		{ "Text": "Select some cells, type the new value into [[[strong:Replace selected with]]] and press [[[strong:Enter]]]. The change is added to the queue." },
+		{ "Text": "Picking a cell that has a value fills the box with it, so you can give that value to the cells you pick next. Anything you type yourself is left alone." },
+		{ "Text": "[[[warning:Note]]]: Pressing Enter with an empty box sets the selected cells to [[[strong:NULL]]]." },
+		{ "Text": "[[[strong:Tip]]]: To change only part of a value, use [[[button:Find and Replace][Find and Replace]]] ([[[strong:Ctrl+F]]])." },
 		{
 			"Image": "Input replacement value.png"
 		},
+		{ "Separator": null },
 
-		{ "Header2": "Save/Discard" },
-		{ "Text": "Save changes: Press the button to commit all changes in \"Confirm/View changes\"." },
-		{ "Text": "Discard all changes: Press the button to discard all changes in \"Confirm/View changes\"." },
+		{ "Header2": "Save/Discard/Undo" },
+		{
+			"Table": {
+				"headers": ["Button", "What it does"],
+				"rows": [
+					["[[[strong:Save changes]]]", "Write every queued change"],
+					["[[[strong:Discard]]]", "Throw away every queued change"],
+					["[[[strong:⟲]]]", "Undo or redo the last save"]
+				]
+			}
+		},
+		{ "Text": "[[[strong:⟲]]] does not write anything by itself. It queues the old values from your last save, so check them and press [[[strong:Save changes]]]." },
+		{ "Text": "Once you save an undo, pressing [[[strong:⟲]]] again redoes it." },
+		{ "Text": "[[[warning:Note]]]: Only the last save is remembered. Cells that already have a queued change are skipped, and a regeneration can't be undone." },
 		{
 			"Image": "Save Discard.png"
 		},
+		{ "Separator": null },
+
+		{ "Header2": "Change Stats" },
+		{ "Text": "Shows how much the next save will do." },
+		{
+			"Table": {
+				"headers": ["Number", "Meaning"],
+				"rows": [
+					["[[[strong:files]]]", "Songs that will be written"],
+					["[[[strong:cell edits]]]", "Cells that will change"],
+					["[[[strong:regenerate]]]", "Folders that will be regenerated"]
+				]
+			}
+		},
+		{
+			"Image": "Change Stats.png"
+		},
+		{ "Separator": null },
 
 		{ "Header2": "Confirm/View changes" },
-		{ "Text": "This section is a little more complex see [[[button:Confirm/View changes][View Changes]]] for more information." },
-		{ "Text": "[[[warning:Note:]]]: This will also apon completion of processing it will potentially display a list of any songs that failed to be processed." },
+		{ "Text": "Every queued change is listed here before you save. If anything fails to save, the errors are shown here too. See [[[button:Confirm/View changes][View Changes]]] for more." },
 		{
 			"Image": "Confirm View changes.png"
 		},
+		{ "Separator": null },
 
 		{ "Header2": "Search Folder" },
-		{ "Text": "Search the [[[strong:Select Directory]]] for a specific folder." },
-		{ "Text": "[[[warning:Note:]]]: This is a simple search matching any characters in sequence." },
+		{ "Text": "Type part of a folder name and press [[[strong:Enter]]] to narrow [[[strong:Select Directory]]]. Upper and lowercase are treated the same." },
+		{ "Text": "A folder is opened for you if you typed its exact name, or if it is the only one left." },
+		{ "Text": "[[[strong:Tip]]]: Empty the box and press Enter to show every folder again." },
 		{
 			"Image": "Search Folder Bar.png"
 		},
+		{ "Separator": null },
 
 		{ "Header2": "Search Song Names" },
-		{ "Text": "Search the [[[strong:Select values]]] songs column for a specific song." },
-		{ "Text": "[[[warning:Note:]]]: This is a simple search matching any characters in sequence." },
-		{ "Text": "This will only search the currently selected table from the [[[strong:Select Directory]]]" },
+		{ "Text": "Search for a song and press [[[strong:Enter]]]." },
+		{ "Text": "Plain words look in song names only, ignoring case. The box uses the same syntax as the [[[button:Search][../Search]]] page, so you can also search by column." },
+		{
+			"Table": {
+				"headers": ["Type this", "Finds"],
+				"rows": [
+					["[[[strong:love]]]", "Names containing love"],
+					["[[[strong:(artist:drake)]]]", "Artists containing drake"],
+					["[[[strong:(artist:)]]]", "Songs that have an artist"],
+					["[[[strong:(artist:!!)]]]", "Songs with no artist"],
+					["[[[strong:(year:>=2020)]]]", "2020 or newer"],
+					["[[[strong:love && remix]]]", "Names with both"],
+					["[[[strong:love || remix]]]", "Names with either"],
+					["[[[strong:!!remix]]]", "Names without remix"]
+				]
+			}
+		},
+		{ "Text": "[[[warning:Note]]]: Searching by [[[strong:relative_path]]] does not work here." },
+		{ "Text": "This searches the open directory, or every selected directory in Multi-Table Mode." },
 		{
 			"Image": "Search Song Bar.png"
 		},
+		{ "Separator": null },
 
 		{ "Header2": "Show Mode & Stats" },
-		{ "Text": "Shows the current [[[strong:Shuffle Mode]]] and the [[[strong:Stats]]] of the selected table." },
-		{ "Text": "[[[warning:Note:]]]: This is changes while in multi-table mode see [[[button:Multi Table Mode][Multi Table Mode]]] for more information." },
+		{ "Text": "Shows which table mode you are in and how many rows are in the table." },
+		{ "Text": "This line changes in Multi-Table Mode, see [[[button:Multi Table Mode][Multi Table Mode]]]." },
 		{
 			"Image": "Single-Table Mode.png"
 		},
+		{ "Separator": null },
 
 		{ "Header2": "Toggle Multi-Table Mode" },
-		{ "Text": "Toggles Multi-Table Mode which allows you to select multiple tables and combine them together in the [[[strong:Select values]]]" },
+		{ "Text": "Select several directories and combine their songs into one table. You can also press [[[strong:Ctrl+Shift+Z]]]." },
 		{ "Text": "See [[[button:Multi Table Mode][Multi Table Mode]]] for more information." },
 		{
 			"Image": {
@@ -121,10 +218,22 @@
 				"max_height": 50.0
 			}
 		},
+		{ "Separator": null },
 
 		{ "Header2": "Columns Toggles" },
-		{ "Text": "Click to show what columns are shown or hidden" },
-		{ "Text": "Click on any column to toggle it on or off" },
+		{ "Text": "Click [[[strong:Columns]]] to choose which columns are shown. The list stays open until you click outside it." },
+		{
+			"Table": {
+				"headers": ["Button", "What it does"],
+				"rows": [
+					["[[[strong:Checkbox]]]", "Show or hide a column"],
+					["[[[strong:Small arrow]]]", "Put that column back to its default"],
+					["[[[strong:Reset All]]]", "Put every column back to its default"]
+				]
+			}
+		},
+		{ "Text": "[[[strong:Tip]]]: Hidden columns are not held in memory, so only show what you need." },
+		{ "Text": "[[[warning:Note]]]: Hiding a column also deselects its cells." },
 		{
 			"Image": "Columns Toggles.png"
 		}

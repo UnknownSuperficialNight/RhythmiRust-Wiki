@@ -12,16 +12,28 @@
 		{ "Header": "Overview of Each UI Element" },
 
 		{ "Header2": "Select Tables" },
-		{ "Text": "Select multiple tables to combine them in the viewport/(Select values)." },
-		{ "Text": "Selected tables are shown in a lighter purple." },
-		{ "Text": "[[[strong:Tip:]]] To select a range, [[[strong:SHIFT + LEFT-CLICK]]] the first table, scroll down, then [[[strong:SHIFT + LEFT-CLICK]]] the last table to select every table in between." },
+		{ "Text": "Select several directories to combine their songs in [[[strong:Select values]]]. Selected directories are shown in a lighter purple." },
+		{
+			"Table": {
+				"headers": ["Action", "What it does"],
+				"rows": [
+					["[[[strong:Left-click]]]", "Add or remove a directory"],
+					["[[[strong:Shift+Left-click]]]", "Start a range, then end it"],
+					["[[[strong:Middle-click]]]", "Queue regeneration"],
+					["[[[strong:Shift+Middle-click]]]", "Queue regeneration for a range"],
+					["[[[strong:Right-click]]]", "Open the folder menu"]
+				]
+			}
+		},
+		{ "Text": "[[[strong:Tip]]]: [[[strong:Shift+Left-click]]] the first directory, scroll down, then [[[strong:Shift+Left-click]]] the last one. Every directory in between takes the state of the first." },
+		{ "Text": "See [[[button:Folder Menu][../Right Click/Folder Menu]]] to select subfolders, everything above or below, and more." },
 		{
 			"Image": "Select Tables.png"
 		},
 		{ "Separator": null },
 
 		{ "Header2": "Multi-Table Mode Status & Stats" },
-		{ "Text": "Shows the status of the [[[strong:Multi-Table Mode]]] and the stats of the selected tables." },
+		{ "Text": "Shows the status of [[[strong:Multi-Table Mode]]] and the stats of the selected directories." },
 		{
 			"Image": "Multi-Table Mode Status_Stats.png"
 		},
@@ -32,15 +44,17 @@
 			"Table": {
 				"headers": ["Part", "Meaning"],
 				"rows": [
-					["[[[strong:Multi-table mode]]]", "The status of the mode"],
-					["[[[strong:tables combined]]]", "The number of tables combined"],
-					["[[[strong:total rows]]]", "The total amount of rows in the viewport/(Select values)"],
-					["[[[strong:Table names]]]", "Some of the table names that are combined"],
-					["[[[strong:Clear Selection]]]", "Clears the selected options"]
+					["[[[strong:Multi-table mode]]]", "The mode you are in"],
+					["[[[strong:tables combined]]]", "The number of directories combined"],
+					["[[[strong:total rows]]]", "The number of rows in Select values"],
+					["[[[strong:Table names]]]", "The directories that are combined"],
+					["[[[strong:Clear Selection]]]", "Deselects every directory"]
 				]
 			}
 		},
-		{ "Text": "[[[strong:Tip:]]] You can use the [[[strong:Multi-Table Mode]]] toggle/icon to return to [[[strong:single-table]]] mode." },
+		{ "Text": "Names that don't fit are cut short. A ⚠️ before a name means that directory is queued for regeneration." },
+		{ "Text": "[[[warning:Note]]]: Rows from a directory queued for regeneration are greyed out and can't be selected. The other rows can still be edited." },
+		{ "Text": "[[[strong:Tip]]]: Use the toggle icon or [[[strong:Ctrl+Shift+Z]]] to return to [[[strong:single-table]]] mode. You go back to the directory you had open before." },
 		{
 			"Image": {
 				"path": "/_hidden_global_assets/gear_icon.png",
@@ -51,7 +65,7 @@
 		{ "Separator": null },
 
 		{ "Header2": "Table Names" },
-		{ "Text": "In the [[[strong:Name]]] column, each row shows the table it is from in blue, followed by the name of the song in white." },
+		{ "Text": "In the [[[strong:name]]] column, each row shows its directory in blue, followed by the name of the song." },
 		{
 			"Image": "Table Names.png"
 		}

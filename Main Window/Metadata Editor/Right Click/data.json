@@ -1,0 +1,175 @@
+{
+	"title": "Right Click",
+	"contents": [
+		{
+			"Image": "Main.png"
+		},
+		{ "Text": "[[[underline:Soft Purple]]] ≈ Header" },
+		{ "Text": "[[[underline:Soft Yellow]]] ≈ Selection" },
+		{ "Text": "[[[underline:Dark Blue]]] ≈ Selection Choices" },
+		{ "Text": "[[[underline:Light Green]]] ≈ Rows and Columns" },
+		{ "Text": "[[[underline:Pale Orange]]] ≈ Clear Selection" },
+		{ "Text": "[[[underline:Soft Peach]]] ≈ Copy" },
+		{ "Separator": null },
+
+		{ "Header": "Overview of Each UI Element" },
+
+		{ "Header2": "Header" },
+		{ "Text": "The top line shows what you right-clicked." },
+		{ "Text": "On a cell it is the row, column and value. On a folder it is the folder's path." },
+		{
+			"Image": "Header.png"
+		},
+		{ "Separator": null },
+
+		{ "Header2": "Selection" },
+		{ "Text": "These buttons choose which cells or folders you are working on." },
+		{ "Text": "[[[warning:Note]]]: On folders they only show in [[[strong:Multi-Table Mode]]]." },
+		{
+			"Image": "Selection.png"
+		},
+		{
+			"Table": {
+				"headers": ["Button", "What it does"],
+				"rows": [
+					["[[[strong:Select]]]", "Selects cells or folders"],
+					["[[[strong:Deselect]]]", "Deselects cells or folders"],
+					["[[[strong:Invert]]]", "Flips what is selected"],
+					["[[[strong:Range]]]", "Changes everything between two points"]
+				]
+			}
+		},
+		{ "Text": "[[[strong:Deselect]]] is greyed out when nothing is selected." },
+		{ "Text": "[[[strong:Tip]]]: You can also select without the menu. Click a cell to select or deselect it, or [[[strong:Shift+click]]] two cells in the same column to do everything between them." },
+		{ "Text": "Hold [[[strong:Ctrl]]] on the second click to only change the cells that match the first." },
+		{ "Spacer": 20.0 },
+
+		{ "Header3": "Using a range" },
+		{ "Text": "Pick [[[strong:Start here]]] (or Shift+click), then right-click where the range should end." },
+		{ "Text": "The button then reads [[[strong:Range from row N]]] or [[[strong:Range from folder N]]], and has these choices:" },
+		{
+			"Table": {
+				"headers": ["Button", "What it does"],
+				"rows": [
+					["[[[strong:Select / Deselect / Invert]]]", "Changes everything in the range"],
+					["[[[strong:Select / Deselect “value”]]]", "Only cells matching the start"],
+					["[[[strong:Whole rows]]]", "The same range, as whole rows"],
+					["[[[strong:Move start here]]]", "Starts the range from here instead"],
+					["[[[strong:Forget start]]]", "Cancels the range"]
+				]
+			}
+		},
+		{ "Text": "[[[warning:Note]]]: The [[[strong:“value”]]] and [[[strong:Whole rows]]] choices are only for cells. Apart from Whole rows, a cell range stays in the column you right-click." },
+		{ "Separator": null },
+
+		{ "Header2": "Selection Choices" },
+		{ "Text": "These are the choices inside [[[strong:Select]]] and [[[strong:Deselect]]]." },
+		{
+			"Image": "Selection Choices.png"
+		},
+		{ "Spacer": 20.0 },
+
+		{ "Header3": "On a cell" },
+		{ "Text": "The grey top line names the column you clicked." },
+		{
+			"Table": {
+				"headers": ["Button", "What it picks"],
+				"rows": [
+					["[[[strong:From here up]]]", "This cell and the ones above"],
+					["[[[strong:From here down]]]", "This cell and the ones below"],
+					["[[[strong:This folder]]]", "Cells in the same folder"],
+					["[[[strong:Whole column]]]", "Every cell in the column"],
+					["[[[strong:In selected rows]]]", "This column, in rows with a selection"],
+					["[[[strong:Matching “value”]]]", "Cells with this value"],
+					["[[[strong:Not matching “value”]]]", "Cells with any other value"],
+					["[[[strong:Empty cells]]]", "Cells with no value"],
+					["[[[strong:Filled cells]]]", "Cells with a value"]
+				]
+			}
+		},
+		{ "Text": "[[[warning:Note]]]: [[[strong:This folder]]] only shows in Multi-Table Mode." },
+		{ "Text": "[[[warning:Note]]]: A read-only column can't be selected, so its cells show the [[[strong:Whole rows]]] choices instead." },
+		{ "Text": "[[[strong:Tip]]]: [[[strong:Middle-click]]] a cell to deselect its whole column." },
+		{ "Spacer": 20.0 },
+
+		{ "Header3": "On a folder" },
+		{
+			"Table": {
+				"headers": ["Button", "What it picks"],
+				"rows": [
+					["[[[strong:This folder and subfolders]]]", "This folder and everything inside it"],
+					["[[[strong:From here up]]]", "This folder and the ones above"],
+					["[[[strong:From here down]]]", "This folder and the ones below"],
+					["[[[strong:Every listed folder]]]", "All folders in the list"]
+				]
+			}
+		},
+		{ "Spacer": 20.0 },
+
+		{ "Header3": "Invert on a cell" },
+		{ "Text": "[[[strong:Invert]]] has its own list: [[[strong:Whole table]]], [[[strong:Whole column]]], [[[strong:From here up]]], [[[strong:From here down]]], [[[strong:This folder]]] and [[[strong:Whole rows]]]." },
+		{ "Separator": null },
+
+		{ "Header2": "Rows and Columns" },
+		{ "Text": "These are at the bottom of the cell choices. They reach further than the column you clicked." },
+		{
+			"Image": "Rows and Columns.png"
+		},
+		{ "Spacer": 20.0 },
+
+		{ "Header3": "Whole rows" },
+		{ "Text": "Picks every column of the rows you choose:" },
+		{ "Text": "[[[strong:This row]]], [[[strong:From here up]]], [[[strong:From here down]]], [[[strong:This folder]]], [[[strong:Every row]]], [[[strong:Selected rows]]], [[[strong:Matching “value”]]] and [[[strong:Not matching “value”]]]." },
+		{ "Text": "[[[warning:Note]]]: Under Invert the list is shorter: [[[strong:This row]]], [[[strong:From here up]]], [[[strong:From here down]]] and [[[strong:This folder]]]." },
+		{ "Spacer": 20.0 },
+
+		{ "Header3": "All columns" },
+		{ "Text": "Looks through every editable column and picks the cells that fit:" },
+		{ "Text": "[[[strong:Matching “value”]]], [[[strong:Not matching “value”]]], [[[strong:Empty cells]]] and [[[strong:Filled cells]]]." },
+		{ "Text": "[[[warning:Note]]]: This one is only under Select and Deselect." },
+		{ "Separator": null },
+
+		{ "Header2": "Clear Selection" },
+		{ "Text": "[[[strong:Clear selection]]] deselects everything." },
+		{ "Text": "The number shows how many cells or folders are selected." },
+		{
+			"Image": "Clear Selection.png"
+		},
+		{ "Separator": null },
+
+		{ "Header2": "Copy" },
+		{ "Text": "Copies text to your clipboard." },
+		{
+			"Image": "Copy.png"
+		},
+		{ "Spacer": 20.0 },
+
+		{ "Header3": "On a cell" },
+		{
+			"Table": {
+				"headers": ["Button", "What it copies"],
+				"rows": [
+					["[[[strong:Value]]]", "The cell you clicked"],
+					["[[[strong:Row]]]", "The shown columns of this row"],
+					["[[[strong:Column]]]", "This column, from every row"],
+					["[[[strong:All rows]]]", "The shown columns of every row"],
+					["[[[strong:Selected cells]]]", "The selected cells, one line per row"]
+				]
+			}
+		},
+		{ "Text": "[[[strong:Tip]]]: Copied rows have tabs between columns, so they paste straight into a spreadsheet." },
+		{ "Spacer": 20.0 },
+
+		{ "Header3": "On a folder" },
+		{
+			"Table": {
+				"headers": ["Button", "What it copies"],
+				"rows": [
+					["[[[strong:Name]]]", "The folder's name"],
+					["[[[strong:Path]]]", "The folder's path"],
+					["[[[strong:Selected paths]]]", "The paths of the selected folders"]
+				]
+			}
+		}
+	]
+}
